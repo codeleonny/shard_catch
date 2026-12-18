@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://bbg4mpy01gs8f"]
+
+[ext_resource type="Script" uid="uid://b4wfu25ywuol6" path="res://main/main.gd" id="1_53q0u"]
+[ext_resource type="PackedScene" uid="uid://d13p26ibwfcca" path="res://basket/basket.tscn" id="2_pjrb6"]
+[ext_resource type="PackedScene" uid="uid://d3jht7ylt3r2o" path="res://crystals/crystals.tscn" id="2_xwkvk"]
+[ext_resource type="Texture2D" uid="uid://cw330v11yg2ag" path="res://assets/arrow_basic_w.png" id="4_4dugh"]
+[ext_resource type="Texture2D" uid="uid://bnv8oa3ughp0d" path="res://assets/arrow_basic_e.png" id="5_67ri8"]
+[ext_resource type="Texture2D" uid="uid://clka1gw7u1rmp" path="res://assets/arrow_basic_n.png" id="6_grrlh"]
+[ext_resource type="Texture2D" uid="uid://pg3vbp35xled" path="res://assets/arrow_basic_s.png" id="7_0i4oc"]
+[ext_resource type="Texture2D" uid="uid://caydxpmhc2wn8" path="res://assets/GameWatch.png" id="8_67ri8"]
+[ext_resource type="Texture2D" uid="uid://c4bidr7v4bgyj" path="res://assets/button_square_depth_gradient.png" id="9_bsumw"]
+[ext_resource type="Texture2D" uid="uid://bjhbucqqsfe0a" path="res://assets/button_square_depth_gloss.png" id="9_grrlh"]
+[ext_resource type="Texture2D" uid="uid://cf00d7g3gkvj7" path="res://assets/button_rectangle_depth_gloss.png" id="10_fwcvl"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k1u8a"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_67ri8"]
+
+[node name="main" type="Node2D" unique_id=980294671 node_paths=PackedStringArray("bounds_control")]
+position = Vector2(19, 0)
+script = ExtResource("1_53q0u")
+gem_scene = ExtResource("2_xwkvk")
+bounds_control = NodePath("Boundary")
+
+[node name="basket" parent="." unique_id=1301161165 node_paths=PackedStringArray("boundary_border") instance=ExtResource("2_pjrb6")]
+position = Vector2(427, 482)
+boundary_border = NodePath("../Boundary")
+
+[node name="crystalspawntimer" type="Timer" parent="." unique_id=850431426]
+wait_time = 0.001
+autostart = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1675700156]
+layer = -1
+
+[node name="GameWatch" type="Sprite2D" parent="UI" unique_id=620766902]
+position = Vector2(642.00006, 364)
+scale = Vector2(3.5025, 3.488)
+texture = ExtResource("8_67ri8")
+
+[node name="controls" type="Node2D" parent="." unique_id=1655612532]
+position = Vector2(61, 444)
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="controls" unique_id=900069583]
+modulate = Color(0.7938276, 0, 0.10699456, 1)
+self_modulate = Color(0.85318094, 0.19684148, 9.62615e-08, 1)
+offset_left = -1.0
+offset_top = -3.0
+offset_right = 147.0
+offset_bottom = 146.0
+theme_override_styles/normal_joystick = SubResource("StyleBoxTexture_k1u8a")
+joystick_size = 90.0
+tip_size = 90.0
+action_left = &"left"
+action_right = &"right"
+action_up = &"up"
+action_down = &"down"
+
+[node name="left" type="TouchScreenButton" parent="controls" unique_id=1681056023]
+visibility_layer = 2
+position = Vector2(968.9999, -80)
+scale = Vector2(2, 3)
+texture_normal = ExtResource("4_4dugh")
+action = "left"
+
+[node name="down" type="TouchScreenButton" parent="controls" unique_id=1930904904]
+position = Vector2(32, -76)
+scale = Vector2(3, 2)
+texture_normal = ExtResource("7_0i4oc")
+action = "down"
+
+[node name="right" type="TouchScreenButton" parent="controls" unique_id=373163089]
+position = Vector2(1059, -80)
+scale = Vector2(2, 3)
+texture_normal = ExtResource("5_67ri8")
+action = "right"
+
+[node name="up" type="TouchScreenButton" parent="controls" unique_id=892572082]
+position = Vector2(32, -167)
+scale = Vector2(3, 2)
+texture_normal = ExtResource("6_grrlh")
+action = "up"
+
+[node name="VirtualJoystick2" type="VirtualJoystick" parent="controls" unique_id=306176640]
+modulate = Color(0.81731385, 0.2598786, 0, 1)
+self_modulate = Color(0.95, 0.07758337, 0.04750001, 1)
+offset_left = 996.0
+offset_top = 11.0
+offset_right = 1108.0
+offset_bottom = 130.0
+theme_override_styles/normal_joystick = SubResource("StyleBoxTexture_67ri8")
+joystick_size = 90.0
+tip_size = 90.0
+action_left = &"left"
+action_right = &"right"
+action_up = &"up"
+action_down = &"down"
+
+[node name="Navbuttons" type="Node2D" parent="controls" unique_id=239921091]
+position = Vector2(-79, -445)
+metadata/_edit_group_ = true
+
+[node name="start" type="TouchScreenButton" parent="controls/Navbuttons" unique_id=992116034]
+position = Vector2(1068, 85)
+scale = Vector2(1.4531245, 1.2968751)
+texture_normal = ExtResource("9_bsumw")
+
+[node name="pause" type="TouchScreenButton" parent="controls/Navbuttons" unique_id=944784503]
+position = Vector2(1162.3057, 260)
+rotation = 1.5707964
+scale = Vector2(0.4375, 1.500424)
+texture_normal = ExtResource("10_fwcvl")
+
+[node name="restart" type="TouchScreenButton" parent="controls/Navbuttons" unique_id=1107484407]
+position = Vector2(1069, 173)
+scale = Vector2(1.4531249, 1.28125)
+texture_normal = ExtResource("9_grrlh")
+
+[node name="SpawnMarkers" type="Node2D" parent="." unique_id=1360707638]
+
+[node name="mothermarker4" type="Marker2D" parent="SpawnMarkers" unique_id=730799209]
+position = Vector2(799, 151)
+gizmo_extents = 45.2
+
+[node name="mothermarker3" type="Marker2D" parent="SpawnMarkers" unique_id=1168058578]
+position = Vector2(458, 114)
+gizmo_extents = 45.0
+
+[node name="mothermarker2" type="Marker2D" parent="SpawnMarkers" unique_id=1892905569]
+position = Vector2(695, 137)
+gizmo_extents = 70.0
+
+[node name="mothermarker1" type="Marker2D" parent="SpawnMarkers" unique_id=160474438]
+position = Vector2(262, 171)
+gizmo_extents = 72.0
+
+[node name="mothermarker5" type="Marker2D" parent="SpawnMarkers" unique_id=125255799]
+position = Vector2(913, 149)
+gizmo_extents = 41.5
+
+[node name="4child1" type="Marker2D" parent="SpawnMarkers" unique_id=582933261]
+position = Vector2(744, 134)
+gizmo_extents = 45.0
+
+[node name="4child2" type="Marker2D" parent="SpawnMarkers" unique_id=849801091]
+position = Vector2(856, 179)
+gizmo_extents = 45.0
+
+[node name="3child2" type="Marker2D" parent="SpawnMarkers" unique_id=1400152393]
+position = Vector2(505, 137)
+gizmo_extents = 45.0
+
+[node name="2child1" type="Marker2D" parent="SpawnMarkers" unique_id=1412252458]
+position = Vector2(567, 140)
+gizmo_extents = 70.0
+
+[node name="3child1" type="Marker2D" parent="SpawnMarkers" unique_id=803814079]
+position = Vector2(417, 150)
+gizmo_extents = 45.0
+
+[node name="2child2" type="Marker2D" parent="SpawnMarkers" unique_id=332192562]
+position = Vector2(607, 154)
+gizmo_extents = 70.0
+
+[node name="1child1" type="Marker2D" parent="SpawnMarkers" unique_id=661799072]
+position = Vector2(290, 132)
+gizmo_extents = 73.0
+
+[node name="1child2" type="Marker2D" parent="SpawnMarkers" unique_id=268723314]
+position = Vector2(355, 148)
+gizmo_extents = 70.0
+
+[node name="5child1" type="Marker2D" parent="SpawnMarkers" unique_id=942548697]
+position = Vector2(855, 207)
+gizmo_extents = 62.8
+
+[node name="5child2" type="Marker2D" parent="SpawnMarkers" unique_id=198902096]
+position = Vector2(968, 179)
+gizmo_extents = 45.2
+
+[node name="Boundary" type="Control" parent="." unique_id=687511574]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 224.0
+offset_top = 83.0
+offset_right = 1023.0
+offset_bottom = 586.0
+
+[connection signal="timeout" from="crystalspawntimer" to="." method="_on_timer_timeout"]

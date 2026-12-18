@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d3jht7ylt3r2o"]
+
+[ext_resource type="Script" uid="uid://bs4rgm8nuq4us" path="res://crystals/crystals.gd" id="1_bjmg3"]
+[ext_resource type="Texture2D" uid="uid://bqtx4qbtjkyfc" path="res://assets/Pearl (1).png" id="1_gmlgk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_762im"]
+radius = 14.56022
+
+[node name="crystals" type="Area2D" unique_id=673204406]
+visibility_layer = 4
+script = ExtResource("1_bjmg3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1433986791]
+scale = Vector2(2, 2)
+texture = ExtResource("1_gmlgk")
+
+[node name="falltime" type="Timer" parent="." unique_id=1895853683]
+one_shot = true
+autostart = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1305422899]
+shape = SubResource("CircleShape2D_762im")
+
+[connection signal="timeout" from="falltime" to="." method="_on_falltimer_timeout"]

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://d13p26ibwfcca"]
+
+[ext_resource type="Script" uid="uid://vabqsyorl5vu" path="res://basket/basket.gd" id="1_p5qmi"]
+[ext_resource type="Texture2D" uid="uid://c7ntb0qx5v0u7" path="res://icon.svg" id="1_y6eu8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_762im"]
+size = Vector2(121, 79)
+
+[node name="basket" type="Area2D" unique_id=1301161165]
+position = Vector2(337, 174)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_p5qmi")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1436633674]
+modulate = Color(0.2901961, 0.30980393, 1, 1)
+offset_left = -64.0
+offset_top = -61.0
+offset_right = 64.0
+offset_bottom = 67.0
+texture = ExtResource("1_y6eu8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=345048314]
+position = Vector2(-1.5, 29.5)
+shape = SubResource("RectangleShape2D_762im")
