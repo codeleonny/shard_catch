@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pg3vbp35xled"
-path="res://.godot/imported/arrow_basic_s.png-b18c75c3a0ec8410a1ee68c26679f19e.ctex"
+uid="uid://cf00d7g3gkvj7"
+path="res://.godot/imported/button_rectangle_depth_gloss.png-d60c2eab4e85532255aeac1b5114b006.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/arrow_basic_s.png"
-dest_files=["res://.godot/imported/arrow_basic_s.png-b18c75c3a0ec8410a1ee68c26679f19e.ctex"]
+source_file="res://assets/UI/button_rectangle_depth_gloss.png"
+dest_files=["res://.godot/imported/button_rectangle_depth_gloss.png-d60c2eab4e85532255aeac1b5114b006.ctex"]
 
 [params]
 

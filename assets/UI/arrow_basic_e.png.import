@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjhbucqqsfe0a"
-path="res://.godot/imported/button_square_depth_gloss.png-7a463ae13cd9bb347cc567e0246999f0.ctex"
+uid="uid://bnv8oa3ughp0d"
+path="res://.godot/imported/arrow_basic_e.png-3871c842378f4d2e56a7b6d1087d4f50.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/button_square_depth_gloss.png"
-dest_files=["res://.godot/imported/button_square_depth_gloss.png-7a463ae13cd9bb347cc567e0246999f0.ctex"]
+source_file="res://assets/UI/arrow_basic_e.png"
+dest_files=["res://.godot/imported/arrow_basic_e.png-3871c842378f4d2e56a7b6d1087d4f50.ctex"]
 
 [params]
 

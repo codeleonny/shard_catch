@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cw330v11yg2ag"
-path="res://.godot/imported/arrow_basic_w.png-935cfabec02c247ee364112158fb760e.ctex"
+uid="uid://caydxpmhc2wn8"
+path="res://.godot/imported/GameWatch.png-48519cfdb482e27fb410cbd41ab80569.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/arrow_basic_w.png"
-dest_files=["res://.godot/imported/arrow_basic_w.png-935cfabec02c247ee364112158fb760e.ctex"]
+source_file="res://assets/UI/GameWatch.png"
+dest_files=["res://.godot/imported/GameWatch.png-48519cfdb482e27fb410cbd41ab80569.ctex"]
 
 [params]
 
