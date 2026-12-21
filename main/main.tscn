@@ -3,11 +3,9 @@
 [ext_resource type="Script" uid="uid://b4wfu25ywuol6" path="res://main/main.gd" id="1_53q0u"]
 [ext_resource type="PackedScene" uid="uid://d13p26ibwfcca" path="res://basket/basket.tscn" id="2_pjrb6"]
 [ext_resource type="PackedScene" uid="uid://d3jht7ylt3r2o" path="res://crystals/crystals.tscn" id="2_xwkvk"]
-[ext_resource type="Texture2D" uid="uid://cw330v11yg2ag" path="res://assets/UI/arrow_basic_w.png" id="4_4dugh"]
-[ext_resource type="Texture2D" uid="uid://bnv8oa3ughp0d" path="res://assets/UI/arrow_basic_e.png" id="5_67ri8"]
-[ext_resource type="Texture2D" uid="uid://clka1gw7u1rmp" path="res://assets/UI/arrow_basic_n.png" id="6_grrlh"]
-[ext_resource type="Texture2D" uid="uid://pg3vbp35xled" path="res://assets/UI/arrow_basic_s.png" id="7_0i4oc"]
 [ext_resource type="Texture2D" uid="uid://caydxpmhc2wn8" path="res://assets/UI/GameWatch.png" id="8_67ri8"]
+[ext_resource type="AudioStream" uid="uid://q3l52245b74g" path="res://assets/audio/click3.ogg" id="8_grrlh"]
+[ext_resource type="PackedScene" uid="uid://b02d5prbwydto" path="res://hud/hud.tscn" id="9_0i4oc"]
 [ext_resource type="Texture2D" uid="uid://c4bidr7v4bgyj" path="res://assets/UI/button_square_depth_gradient.png" id="9_bsumw"]
 [ext_resource type="Texture2D" uid="uid://bjhbucqqsfe0a" path="res://assets/UI/button_square_depth_gloss.png" id="9_grrlh"]
 [ext_resource type="Texture2D" uid="uid://cf00d7g3gkvj7" path="res://assets/UI/button_rectangle_depth_gloss.png" id="10_fwcvl"]
@@ -22,11 +20,6 @@ script = ExtResource("1_53q0u")
 gem_scene = ExtResource("2_xwkvk")
 bounds_control = NodePath("Boundary")
 teleport_dist = 84.0
-
-[node name="basket" parent="." unique_id=1301161165 node_paths=PackedStringArray("boundary_border") instance=ExtResource("2_pjrb6")]
-position = Vector2(427, 482)
-priority = 1
-boundary_border = NodePath("../Boundary")
 
 [node name="crystalspawntimer" type="Timer" parent="." unique_id=850431426]
 wait_time = 0.675
@@ -43,7 +36,7 @@ texture = ExtResource("8_67ri8")
 [node name="controls" type="Node2D" parent="." unique_id=1655612532]
 position = Vector2(61, 444)
 
-[node name="VirtualJoystick" type="VirtualJoystick" parent="controls" unique_id=900069583]
+[node name="Leftjoy" type="VirtualJoystick" parent="controls" unique_id=900069583]
 modulate = Color(0.7938276, 0, 0.10699456, 1)
 self_modulate = Color(0.85318094, 0.19684148, 9.62615e-08, 1)
 offset_left = -6.0
@@ -58,28 +51,7 @@ action_right = &"right"
 action_up = &"up"
 action_down = &"down"
 
-[node name="left" type="TouchScreenButton" parent="controls" unique_id=1681056023]
-visibility_layer = 2
-position = Vector2(986, -82)
-scale = Vector2(2, 3)
-texture_normal = ExtResource("4_4dugh")
-
-[node name="down" type="TouchScreenButton" parent="controls" unique_id=1930904904]
-position = Vector2(34, -92)
-scale = Vector2(3, 2)
-texture_normal = ExtResource("7_0i4oc")
-
-[node name="right" type="TouchScreenButton" parent="controls" unique_id=373163089]
-position = Vector2(1059, -82)
-scale = Vector2(2, 3)
-texture_normal = ExtResource("5_67ri8")
-
-[node name="up" type="TouchScreenButton" parent="controls" unique_id=892572082]
-position = Vector2(32, -167)
-scale = Vector2(3, 2)
-texture_normal = ExtResource("6_grrlh")
-
-[node name="VirtualJoystick2" type="VirtualJoystick" parent="controls" unique_id=306176640]
+[node name="Rightjoy" type="VirtualJoystick" parent="controls" unique_id=306176640]
 modulate = Color(0.81731385, 0.2598786, 0, 1)
 self_modulate = Color(0.95, 0.07758337, 0.04750001, 1)
 offset_left = 996.0
@@ -89,10 +61,10 @@ offset_bottom = 130.0
 theme_override_styles/normal_joystick = SubResource("StyleBoxTexture_67ri8")
 joystick_size = 90.0
 tip_size = 90.0
-action_left = &"left"
-action_right = &"right"
-action_up = &"up"
-action_down = &"down"
+action_left = &""
+action_right = &""
+action_up = &""
+action_down = &""
 
 [node name="Navbuttons" type="Node2D" parent="controls" unique_id=239921091]
 position = Vector2(-79, -445)
@@ -119,6 +91,13 @@ texture_normal = ExtResource("9_grrlh")
 [node name="mothermarker4" type="Marker2D" parent="SpawnMarkers" unique_id=730799209]
 position = Vector2(799, 151)
 gizmo_extents = 45.2
+
+[node name="basket" parent="SpawnMarkers" unique_id=1301161165 node_paths=PackedStringArray("boundary_border", "player", "boundary") instance=ExtResource("2_pjrb6")]
+position = Vector2(427, 482)
+priority = 1
+boundary_border = NodePath("../../Boundary")
+player = NodePath(".")
+boundary = NodePath("../../Boundary")
 
 [node name="mothermarker3" type="Marker2D" parent="SpawnMarkers" unique_id=1168058578]
 position = Vector2(458, 114)
@@ -184,8 +163,19 @@ offset_top = 83.0
 offset_right = 1023.0
 offset_bottom = 586.0
 
+[node name="clickplayer" type="AudioStreamPlayer2D" parent="." unique_id=1874692184]
+stream = ExtResource("8_grrlh")
+
+[node name="HUD" parent="." unique_id=130322129 instance=ExtResource("9_0i4oc")]
+
+[node name="ScorePos" type="Marker2D" parent="." unique_id=373943224]
+position = Vector2(234, 99)
+gizmo_extents = 27.0
+
+[node name="Node2D" type="Node2D" parent="." unique_id=809051660]
+
+[node name="basket" parent="." unique_id=1939399999 instance=ExtResource("2_pjrb6")]
+
 [connection signal="timeout" from="crystalspawntimer" to="." method="_on_timer_timeout"]
-[connection signal="pressed" from="controls/left" to="." method="_on_left_pressed"]
-[connection signal="pressed" from="controls/down" to="." method="_on_down_pressed"]
-[connection signal="pressed" from="controls/right" to="." method="_on_right_pressed"]
-[connection signal="pressed" from="controls/up" to="." method="_on_up_pressed"]
+[connection signal="area_entered" from="SpawnMarkers/basket" to="." method="_on_basket_area_entered"]
+[connection signal="start_game" from="HUD" to="." method="_on_hud_start_game"]

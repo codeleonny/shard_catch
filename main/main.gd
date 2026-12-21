@@ -1,4 +1,5 @@
 extends Node2D
+
 @export var gem_scene: PackedScene
 @export var spawn_markers: Array = []
 @export var bounds_control: Control
@@ -8,20 +9,22 @@ extends Node2D
 @export var player_margin := 32.0
 
 @onready var player: Node2D = $basket
-
-var level = 1
-
 @onready var spawnpoints = $SpawnMarkers
+
+var score := 0
 
 func _ready() -> void:
 	if spawn_markers.is_empty() and spawnpoints != null:
 		for child in spawnpoints.get_children():
 			if child is Marker2D:
 				spawn_markers.append(child)
+	$HUD/MarginContainer.global_position = $ScorePos.global_position
+	$basket.hide()
+func new_game():
+	$basket.hide()
 		
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	_clamp_to_bounds()
+	pass
 
 func spawn_crystal():
 	if gem_scene == null and spawn_markers.is_empty():
@@ -37,27 +40,21 @@ func spawn_crystal():
 func _on_timer_timeout() -> void:
 	spawn_crystal()
 	
-func _clamp_to_bounds() -> void:
-	if bounds_control == null:
-		return
-		
 func _teleport_player(direction: Vector2) -> void:
 	if player == null:
 		return
 	var target := player.global_position + direction.normalized() * teleport_dist
 	var bound = $Boundary.get_global_rect()
-	#target.x = clamp(target.x, bound.position.x + player_margin, bound.end.x - player_margin)
-	#target.y = clamp(target.y, bound.position.y + player_margin, bound.end.y - player_margin)
+	target.x = clamp(target.x, bound.position.x + player_margin, bound.end.x - player_margin)
+	target.y = clamp(target.y, bound.position.y + player_margin, bound.end.y - player_margin)
 	player.global_position = target
 	
-func _on_left_pressed() -> void:
-	_teleport_player(Vector2.LEFT)
-
-func _on_down_pressed() -> void:
-	_teleport_player(Vector2.DOWN)
-
-func _on_right_pressed() -> void:
-	_teleport_player(Vector2.RIGHT)
+func _on_basket_area_entered(area: Area2D) -> void:
+		if area.is_in_group("gem1"):
+			score += 1.0
+			$HUD.update_score(score)
 	
-func _on_up_pressed() -> void:
-	_teleport_player(Vector2.UP)
+func _on_hud_start_game() -> void:
+	$HUD/Message.hide()
+	$HUD/Button.hide()
+	$basket.show()

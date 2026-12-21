@@ -1,3 +1,44 @@
 [gd_scene format=3 uid="uid://b02d5prbwydto"]
 
+[ext_resource type="Script" uid="uid://cibri1vnp7wmh" path="res://hud/hud.gd" id="1_2gk58"]
+[ext_resource type="FontFile" uid="uid://by84mm41bg2vy" path="res://assets/audio/Kenney Future.ttf" id="1_6ca3a"]
+
 [node name="HUD" type="CanvasLayer" unique_id=130322129]
+script = ExtResource("1_2gk58")
+
+[node name="Message" type="Label" parent="." unique_id=2008571463]
+offset_left = 279.0
+offset_top = 295.0
+offset_right = 1025.0
+offset_bottom = 406.0
+theme_override_colors/font_color = Color(0.14509805, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_6ca3a")
+theme_override_font_sizes/font_size = 81
+text = "ShArD cAtCh!"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=690076116]
+offset_right = 40.0
+offset_bottom = 112.0
+size_flags_horizontal = 4
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Score" type="Label" parent="MarginContainer" unique_id=1493639744]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14509805, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_6ca3a")
+theme_override_font_sizes/font_size = 81
+
+[node name="Button" type="Button" parent="." unique_id=22091222]
+offset_left = 429.0
+offset_top = 497.0
+offset_right = 871.0
+offset_bottom = 578.0
+theme_override_colors/font_color = Color(0.19993645, 0.99999994, 0.9355013, 1)
+theme_override_fonts/font = ExtResource("1_6ca3a")
+theme_override_font_sizes/font_size = 48
+text = "Hit To sTaRt!"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
